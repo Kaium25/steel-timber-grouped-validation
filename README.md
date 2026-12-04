@@ -9,6 +9,12 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
+## Validation figure
+
+![Predicted versus simulated load capacity for 120 specimens. Each prediction comes from a fold that excluded the specimen's entire connection group.](validation.png)
+
+Predicted versus simulated load capacity for 120 specimens. Each prediction comes from a fold that excluded the specimen's entire connection group.
+
 ## Example output
 
 ```json
@@ -24,3 +30,10 @@ python demo.py
 ## Scope
 
 The capacity reference is a toy expression. The synthetic measurements and reported errors illustrate the validation workflow and have no design or code-calibration application.
+
+## Verification and citation
+
+Run `python -m unittest -v` to repeat the automated checks. To regenerate the figure, install Matplotlib and run `python plot_validation.py`.
+
+The [citation file](CITATION.cff) identifies this software for reference lists.
+For the experimental study, see the [Scientific Reports paper](https://doi.org/10.1038/s41598-026-77344-5) and [archived analysis code](https://doi.org/10.5281/zenodo.21916212).

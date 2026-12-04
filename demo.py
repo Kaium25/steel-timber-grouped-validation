@@ -1,6 +1,7 @@
 """Group-aware cross-validation for synthetic bolted connection tests."""
 
 import json
+
 import numpy as np
 
 
@@ -19,7 +20,7 @@ def rmse(observed, predicted):
     return float(np.sqrt(np.mean((observed - predicted) ** 2)))
 
 
-def evaluate():
+def run_validation():
     rng = np.random.default_rng(42)
     groups = np.repeat(np.arange(30), 4)
     bolts = np.repeat(rng.integers(1, 4, 30), 4)
@@ -45,14 +46,16 @@ def evaluate():
         test_counts[test] += 1
 
     assert np.all(test_counts == 1)
-    return {
+    metrics = {
         "dataset": "synthetic",
         "specimens": len(groups),
         "connection_groups": len(np.unique(groups)),
         "reference_rmse_kn": round(rmse(capacity, reference), 4),
         "grouped_oof_rmse_kn": round(rmse(capacity, predicted), 4),
     }
+    return metrics, (capacity, predicted)
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(), indent=2, allow_nan=False))
+    metrics, _ = run_validation()
+    print(json.dumps(metrics, indent=2, allow_nan=False))

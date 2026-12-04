@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+type: software
+title: "Group-aware validation for steel-to-timber connections"
+authors:
+  - family-names: "Mia"
+    given-names: "Md. Abdul Kaium"
+    orcid: "https://orcid.org/0009-0009-7316-5854"
+repository-code: "https://github.com/Kaium25/steel-timber-grouped-validation"
+version: "1.0.0"
+date-released: 2026-12-04
